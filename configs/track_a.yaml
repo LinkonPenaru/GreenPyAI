@@ -1,0 +1,32 @@
+# Track A Configuration: EnCoDe Block-Level Energy Prediction & Leakage Ladder
+experiment:
+  name: track_a_encode_energy
+  seeds: [42, 101, 202, 303, 404]
+  test_vault_fraction: 0.15
+  outer_folds: 5
+  inner_folds: 3
+  optuna_trials: 30
+  target_column: energy_energy_mean
+  time_column: energy_time_mean
+
+paths:
+  dataset_csv: EnCoDe/d1/encode_dataset.csv
+  code_dir: EnCoDe/d1/alpaca_18k_dataset_extracted/code
+  results_dir: results/track_a
+
+split_regimes:
+  - random
+  - vector_grouped
+  - program_grouped
+  - strict_grouped
+
+feature_sets:
+  - F1_base32
+  - F2_base32_blocktype
+  - F3_base32_blocktype_smells
+
+models:
+  - ridge
+  - random_forest
+  - xgboost
+  - lightgbm
